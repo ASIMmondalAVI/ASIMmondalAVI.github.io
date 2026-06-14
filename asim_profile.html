@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Asim Mondal Avi</title>
+<style>
+  :root{--primary:#1a2744;--accent:#2563eb;--accent2:#3b82f6;--light:#f0f4ff;--text:#1e293b;--muted:#64748b;--white:#fff;--card:#fff;--border:#e2e8f0;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8fafc;color:var(--text);}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;background:var(--primary);z-index:100;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;box-shadow:0 2px 12px rgba(0,0,0,.3);}
+  .nav-logo{color:#fff;font-weight:700;font-size:1.1rem;letter-spacing:.5px;}
+  .nav-links{display:flex;gap:1.5rem;}
+  .nav-links a{color:#cbd5e1;text-decoration:none;font-size:.9rem;transition:color .2s;}
+  .nav-links a:hover{color:#fff;}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--primary) 0%,#1e3a6e 60%,#2563eb 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:5rem 1.5rem 3rem;}
+  .hero-inner{max-width:680px;}
+  .avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,#2563eb,#60a5fa);display:flex;align-items:center;justify-content:center;font-size:2.8rem;font-weight:700;color:#fff;margin:0 auto 1.5rem;border:4px solid rgba(255,255,255,.2);box-shadow:0 8px 32px rgba(0,0,0,.3);}
+  .hero h1{font-size:2.6rem;font-weight:800;color:#fff;margin-bottom:.4rem;letter-spacing:-.5px;}
+  .hero .subtitle{font-size:1.1rem;color:#93c5fd;margin-bottom:.8rem;font-weight:500;}
+  .hero .university{font-size:.95rem;color:#bfdbfe;margin-bottom:1.8rem;}
+  .badges{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:2rem;}
+  .badge{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#e0f2fe;padding:.35rem .9rem;border-radius:20px;font-size:.8rem;backdrop-filter:blur(4px);}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+  .btn{padding:.7rem 1.8rem;border-radius:8px;font-weight:600;font-size:.95rem;text-decoration:none;transition:all .2s;cursor:pointer;border:none;}
+  .btn-primary{background:#2563eb;color:#fff;box-shadow:0 4px 14px rgba(37,99,235,.5);}
+  .btn-primary:hover{background:#1d4ed8;transform:translateY(-1px);}
+  .btn-outline{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4);}
+  .btn-outline:hover{background:rgba(255,255,255,.1);}
+
+  /* SECTIONS */
+  section{padding:5rem 1.5rem;}
+  .container{max-width:900px;margin:0 auto;}
+  .section-title{font-size:1.8rem;font-weight:800;color:var(--primary);margin-bottom:.4rem;}
+  .section-line{width:50px;height:4px;background:var(--accent);border-radius:2px;margin-bottom:2.5rem;}
+
+  /* ABOUT */
+  #about{background:#fff;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+  .about-text p{color:var(--muted);line-height:1.8;font-size:1rem;margin-bottom:1rem;}
+  .info-card{background:var(--light);border-radius:12px;padding:1.5rem;}
+  .info-row{display:flex;justify-content:space-between;padding:.6rem 0;border-bottom:1px solid var(--border);font-size:.9rem;}
+  .info-row:last-child{border:none;}
+  .info-label{color:var(--muted);font-weight:500;}
+  .info-val{color:var(--text);font-weight:600;}
+
+  /* EDUCATION */
+  #education{background:#f8fafc;}
+  .edu-card{background:#fff;border-radius:12px;padding:1.8rem;border-left:4px solid var(--accent);box-shadow:0 2px 12px rgba(0,0,0,.06);}
+  .edu-card h3{font-size:1.15rem;font-weight:700;color:var(--primary);margin-bottom:.3rem;}
+  .edu-card .degree{color:var(--accent);font-weight:600;margin-bottom:.3rem;}
+  .edu-card .year{color:var(--muted);font-size:.9rem;}
+
+  /* RESEARCH */
+  #research{background:#fff;}
+  .paper-card{background:var(--light);border-radius:12px;padding:1.5rem;margin-bottom:1.2rem;border:1px solid var(--border);transition:box-shadow .2s;}
+  .paper-card:hover{box-shadow:0 4px 20px rgba(37,99,235,.12);}
+  .paper-num{font-size:.8rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem;}
+  .paper-title{font-weight:700;color:var(--primary);margin-bottom:.5rem;font-size:1rem;}
+  .paper-conf{color:var(--muted);font-size:.88rem;margin-bottom:.8rem;}
+  .paper-link{display:inline-flex;align-items:center;gap:.4rem;color:var(--accent);font-size:.88rem;font-weight:600;text-decoration:none;}
+  .paper-link:hover{text-decoration:underline;}
+
+  /* SKILLS */
+  #skills{background:#f8fafc;}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;}
+  .skill-card{background:#fff;border-radius:12px;padding:1.3rem;text-align:center;border:1px solid var(--border);box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .skill-icon{font-size:2rem;margin-bottom:.6rem;}
+  .skill-name{font-weight:700;color:var(--primary);font-size:.95rem;margin-bottom:.3rem;}
+  .skill-desc{color:var(--muted);font-size:.8rem;}
+
+  /* PROJECTS */
+  #projects{background:#fff;}
+  .projects-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+  .proj-card{background:var(--light);border-radius:12px;padding:1.8rem;border:1px solid var(--border);transition:transform .2s,box-shadow .2s;}
+  .proj-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(37,99,235,.12);}
+  .proj-icon{font-size:2.5rem;margin-bottom:1rem;}
+  .proj-card h3{font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:.5rem;}
+  .proj-card p{color:var(--muted);font-size:.9rem;line-height:1.6;}
+  .proj-tag{display:inline-block;background:var(--accent);color:#fff;font-size:.75rem;padding:.2rem .7rem;border-radius:20px;margin-top:.8rem;font-weight:600;}
+
+  /* CONTACT */
+  #contact{background:var(--primary);}
+  #contact .section-title{color:#fff;}
+  #contact .section-line{background:#60a5fa;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+  .contact-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:1.5rem;display:flex;align-items:center;gap:1rem;transition:background .2s;}
+  .contact-card:hover{background:rgba(255,255,255,.14);}
+  .contact-icon{font-size:1.6rem;}
+  .contact-label{color:#93c5fd;font-size:.8rem;font-weight:500;margin-bottom:.2rem;}
+  .contact-val{color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;}
+  .contact-val:hover{text-decoration:underline;}
+
+  /* FOOTER */
+  footer{background:#0f172a;color:#64748b;text-align:center;padding:1.5rem;font-size:.85rem;}
+  footer span{color:#93c5fd;}
+
+  @media(max-width:640px){
+    .about-grid,.projects-grid,.contact-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:2rem;}
+    .nav-links{gap:1rem;}
+    .nav-links a{font-size:.8rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Asim Mondal Avi</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#education">Education</a>
+    <a href="#research">Research</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="avatar">A</div>
+    <h1>Asim Mondal Avi</h1>
+    <div class="subtitle">EEE Student &amp; Researcher</div>
+    <div class="university">📍 Gopalganj Science and Technology University, Gopalganj, Bangladesh</div>
+    <div class="badges">
+      <span class="badge">🎓 3rd Year Engineering</span>
+      <span class="badge">📄 2× IEEE Published</span>
+      <span class="badge">🤖 ML &amp; Deep Learning</span>
+      <span class="badge">🧠 Neural Networks</span>
+      <span class="badge">⚡ Energy Forecasting</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#research" class="btn btn-primary">View Publications</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-title">About Me</div>
+    <div class="section-line"></div>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>I am <strong>Asim Mondal Avi</strong>, a 3rd-year Electrical and Electronic Engineering (EEE) student at Gopalganj Science and Technology University, Bangladesh. I have a strong passion for cutting-edge research in Artificial Intelligence, Machine Learning, and Deep Learning.</p>
+        <p>Early in my academic journey, I have already established a presence in the international research community with <strong>2 papers published in IEEE conferences</strong>. My research interests span Machine Learning, Deep Learning, Neural Networks, Image Processing, and Energy Forecasting.</p>
+        <p>Beyond academics, I am a hands-on engineer — having led two technical project teams during my 2nd year, building a Drone and a Soccer Robot from the ground up.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-row"><span class="info-label">Full Name</span><span class="info-val">Asim Mondal Avi</span></div>
+        <div class="info-row"><span class="info-label">Date of Birth</span><span class="info-val">11 June, 2003</span></div>
+        <div class="info-row"><span class="info-label">Blood Group</span><span class="info-val">B+</span></div>
+        <div class="info-row"><span class="info-label">Nationality</span><span class="info-val">Bangladeshi</span></div>
+        <div class="info-row"><span class="info-label">University</span><span class="info-val">GSTU, Gopalganj</span></div>
+        <div class="info-row"><span class="info-label">Department</span><span class="info-val">EEE (3rd Year)</span></div>
+        <div class="info-row"><span class="info-label">Publications</span><span class="info-val">2× IEEE Conference</span></div>
+        <div class="info-row"><span class="info-label">Role</span><span class="info-val">Student Researcher</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-title">Education</div>
+    <div class="section-line"></div>
+    <div class="edu-card">
+      <h3>Gopalganj Science and Technology University</h3>
+      <div class="degree">B.Sc. in Electrical and Electronic Engineering (EEE)</div>
+      <div class="year">📅 Currently in 3rd Year &nbsp;|&nbsp; 📍 Gopalganj, Bangladesh</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="section-title">Research &amp; Publications</div>
+    <div class="section-line"></div>
+
+    <div class="paper-card">
+      <div class="paper-num">📄 Publication 1 — IEEE Conference 2026</div>
+      <div class="paper-title">IEEE Published Research Paper</div>
+      <div class="paper-conf">Published in IEEE Conference · DOI: 10.1109/QPAIN69676.2026.11545899</div>
+      <a href="https://doi.org/10.1109/QPAIN69676.2026.11545899" target="_blank" class="paper-link">🔗 View on IEEE Xplore →</a>
+    </div>
+
+    <div class="paper-card">
+      <div class="paper-num">📄 Publication 2 — IEEE Conference 2025</div>
+      <div class="paper-title">IEEE Published Research Paper</div>
+      <div class="paper-conf">Published in IEEE Conference (BECITHCON) · DOI: 10.1109/BECITHCON69222.2025.11504190</div>
+      <a href="https://doi.org/10.1109/BECITHCON69222.2025.11504190" target="_blank" class="paper-link">🔗 View on IEEE Xplore →</a>
+    </div>
+
+    <p style="color:var(--muted);font-size:.9rem;margin-top:1rem;">📌 Research Areas: Machine Learning · Deep Learning · Neural Networks · Image Processing · Energy Forecasting</p>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-title">Skills &amp; Expertise</div>
+    <div class="section-line"></div>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-icon">🤖</div><div class="skill-name">Machine Learning</div><div class="skill-desc">Supervised, Unsupervised &amp; Reinforcement Learning</div></div>
+      <div class="skill-card"><div class="skill-icon">🧠</div><div class="skill-name">Deep Learning</div><div class="skill-desc">CNNs, RNNs, Transformers &amp; more</div></div>
+      <div class="skill-card"><div class="skill-icon">🕸️</div><div class="skill-name">Neural Networks</div><div class="skill-desc">Architecture design &amp; optimization</div></div>
+      <div class="skill-card"><div class="skill-icon">🖼️</div><div class="skill-name">Image Processing</div><div class="skill-desc">Computer vision &amp; pattern recognition</div></div>
+      <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">Energy Forecasting</div><div class="skill-desc">Predictive modeling for energy systems</div></div>
+      <div class="skill-card"><div class="skill-icon">🔌</div><div class="skill-name">EEE Fundamentals</div><div class="skill-desc">Circuits, electronics &amp; power systems</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-title">Projects</div>
+    <div class="section-line"></div>
+    <div class="projects-grid">
+      <div class="proj-card">
+        <div class="proj-icon">🚁</div>
+        <h3>Drone Project</h3>
+        <p>Led a team to design and build a functional drone during 2nd year at university. Served as Team Leader, overseeing hardware integration, flight control systems, and testing.</p>
+        <span class="proj-tag">Team Leader</span>
+      </div>
+      <div class="proj-card">
+        <div class="proj-icon">⚽</div>
+        <h3>Soccer Robot</h3>
+        <p>Led a team to engineer an autonomous soccer-playing robot during 2nd year. Responsible for system architecture, electronics integration, and coordination of the build process.</p>
+        <span class="proj-tag">Team Leader</span>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:.9rem;margin-top:1.5rem;">🔧 More projects coming soon...</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-title">Get in Touch</div>
+    <div class="section-line"></div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📧</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <a href="mailto:asimmondalavi@gmail.com" class="contact-val">asimmondalavi@gmail.com</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">Mobile</div>
+          <a href="tel:+8801985013459" class="contact-val">+880 1985-013459</a>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🎓</div>
+        <div>
+          <div class="contact-label">University</div>
+          <span class="contact-val">GSTU, Gopalganj, Bangladesh</span>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🔬</div>
+        <div>
+          <div class="contact-label">Research</div>
+          <span class="contact-val">ML · DL · Image Processing · Energy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Asim Mondal Avi</span> · EEE Student &amp; Researcher · GSTU, Bangladesh</p>
+</footer>
+
+</body>
+</html>
